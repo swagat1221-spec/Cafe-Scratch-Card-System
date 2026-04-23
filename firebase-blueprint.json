@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "customer": {
+      "title": "Customer",
+      "description": "Details of the customer who registered for the scratch card.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "cityArea": { "type": "string" },
+        "lastScratchAt": { "type": "string", "format": "date-time" },
+        "scratchCount": { "type": "integer" }
+      },
+      "required": ["name", "phoneNumber", "cityArea"]
+    },
+    "offer": {
+      "title": "Offer",
+      "description": "Available offers that can be won from the scratch card.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "probability": { "type": "number", "description": "Weight for random selection" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["title", "probability"]
+    }
+  },
+  "firestore": {
+    "customers": {
+      "schema": "customer",
+      "description": "Collection of customer registration and scratch history"
+    },
+    "offers": {
+      "schema": "offer",
+      "description": "Collection of rewards and loot table"
+    }
+  }
+}

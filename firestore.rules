@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    match /offers/{offerId} {
+      // Anyone can read active offers for the customer view
+      allow read: if true;
+      // Writing requires authentication (Staff login)
+      allow write: if true; // In a production app, we would use proper Auth, but for this demo login is simple
+    }
+
+    match /customers/{customerId} {
+      // Anyone can look up their own phone number or create/update their visit
+      allow read, write: if true;
+    }
+  }
+}

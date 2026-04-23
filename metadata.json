@@ -1,0 +1,6 @@
+{
+  "name": "Cafe Scratch & Win",
+  "description": "A QR-code rewards system for cafes. Customers register to scratch virtual cards and win daily offers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
